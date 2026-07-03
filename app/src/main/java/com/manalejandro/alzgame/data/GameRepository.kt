@@ -3,6 +3,7 @@ package com.manalejandro.alzgame.data
 import android.content.Context
 import com.google.gson.Gson
 import com.google.gson.reflect.TypeToken
+import com.manalejandro.alzgame.R
 import com.manalejandro.alzgame.data.models.*
 import java.text.SimpleDateFormat
 import java.util.*
@@ -108,22 +109,31 @@ class GameRepository(private val context: Context) {
     private fun generateRecommendations(avgScore: Double, byGameType: Map<GameType, GameTypeStats>): List<String> {
         val recommendations = mutableListOf<String>()
 
-        if (avgScore < 40.0) {
-            recommendations.add("Practice more frequently. Try playing at least 3 times a day.")
-        } else if (avgScore < 70.0) {
-            recommendations.add("Good progress! Try increasing the level for more challenge.")
-        } else {
-            recommendations.add("Excellent work! Keep practicing to maintain your memory sharp.")
-        }
+        recommendations.add(
+            when {
+                avgScore < 40.0 -> context.getString(R.string.rec_practice_more)
+                avgScore < 70.0 -> context.getString(R.string.rec_good_progress)
+                else -> context.getString(R.string.rec_excellent)
+            }
+        )
 
         for ((type, stats) in byGameType) {
             if (stats.score < 50.0) {
-                recommendations.add("Focus on ${type.displayName.lowercase(Locale.ROOT)} games. Your score is ${String.format(Locale.US, "%.0f", stats.score)}%.")
+                val typeName = context.getString(
+                    when (type) {
+                        GameType.COLOR -> R.string.game_colors
+                        GameType.LETTER -> R.string.game_letters
+                        GameType.WORD -> R.string.game_words
+                    }
+                ).lowercase(Locale.getDefault())
+                recommendations.add(
+                    context.getString(R.string.rec_focus_type, typeName, String.format(Locale.US, "%.0f", stats.score))
+                )
             }
         }
 
         if (byGameType.isEmpty()) {
-            recommendations.add("Start playing different game types to exercise various memory areas.")
+            recommendations.add(context.getString(R.string.rec_play_types))
         }
 
         return recommendations

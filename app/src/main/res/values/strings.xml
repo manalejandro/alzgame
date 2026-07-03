@@ -83,4 +83,11 @@
     <!-- Score -->
     <string name="comp_score">Score</string>
     <string name="comp_correct">Correct</string>
+
+    <!-- Recommendations (generated) -->
+    <string name="rec_practice_more">Practice more frequently. Try playing at least 3 times a day.</string>
+    <string name="rec_good_progress">Good progress! Try increasing the level for more challenge.</string>
+    <string name="rec_excellent">Excellent work! Keep practicing to maintain your memory sharp.</string>
+    <string name="rec_focus_type">Focus on %1$s games. Your score is %2$s%%.</string>
+    <string name="rec_play_types">Start playing different game types to exercise various memory areas.</string>
 </resources>

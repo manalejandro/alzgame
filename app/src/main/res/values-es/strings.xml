@@ -83,4 +83,11 @@
     <!-- Score -->
     <string name="comp_score">Puntaje</string>
     <string name="comp_correct">Correctos</string>
+
+    <!-- Recommendations (generated) -->
+    <string name="rec_practice_more">Practica con más frecuencia. Intenta jugar al menos 3 veces al día.</string>
+    <string name="rec_good_progress">Buen progreso! Intenta subir de nivel para más desafío.</string>
+    <string name="rec_excellent">Excelente trabajo! Sigue practicando para mantener tu memoria activa.</string>
+    <string name="rec_focus_type">Concéntrate en los juegos de %1$s. Tu puntaje es %2$s%%.</string>
+    <string name="rec_play_types">Empieza a jugar diferentes tipos de juego para ejercitar varias áreas de la memoria.</string>
 </resources>
