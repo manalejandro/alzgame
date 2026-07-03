@@ -19,7 +19,6 @@ import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
@@ -29,11 +28,15 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import com.manalejandro.alzgame.R
+import com.manalejandro.alzgame.data.models.DailyReport
 import com.manalejandro.alzgame.data.models.GameType
 import com.manalejandro.alzgame.viewmodel.ReportViewModel
+import java.util.Locale
 
 @Composable
 fun ReportsScreen(
@@ -53,21 +56,22 @@ fun ReportsScreen(
             .verticalScroll(scrollState)
             .padding(20.dp)
     ) {
-        TextButton(onClick = onBack) {
-            Text("< Back", style = MaterialTheme.typography.bodyLarge)
+        Button(
+            onClick = onBack,
+            colors = ButtonDefaults.buttonColors(
+                containerColor = Color.Transparent,
+                contentColor = MaterialTheme.colorScheme.primary
+            )
+        ) {
+            Text(stringResource(R.string.btn_back), style = MaterialTheme.typography.bodyLarge)
         }
 
         Spacer(modifier = Modifier.height(8.dp))
 
         Text(
-            text = "Reports",
+            text = stringResource(R.string.reports_title),
             style = MaterialTheme.typography.headlineLarge,
             fontWeight = FontWeight.Bold
-        )
-        Text(
-            text = "Reportes",
-            style = MaterialTheme.typography.titleMedium,
-            color = MaterialTheme.colorScheme.onBackground.copy(alpha = 0.6f)
         )
 
         Spacer(modifier = Modifier.height(20.dp))
@@ -77,22 +81,19 @@ fun ReportsScreen(
             horizontalArrangement = Arrangement.spacedBy(8.dp)
         ) {
             TabButton(
-                text = "Daily",
-                textEs = "Diario",
+                text = stringResource(R.string.reports_daily),
                 isSelected = selectedTab == "daily",
                 onClick = { selectedTab = "daily" },
                 modifier = Modifier.weight(1f)
             )
             TabButton(
-                text = "Weekly",
-                textEs = "Semanal",
+                text = stringResource(R.string.reports_weekly),
                 isSelected = selectedTab == "weekly",
                 onClick = { selectedTab = "weekly" },
                 modifier = Modifier.weight(1f)
             )
             TabButton(
-                text = "Monthly",
-                textEs = "Mensual",
+                text = stringResource(R.string.reports_monthly),
                 isSelected = selectedTab == "monthly",
                 onClick = { selectedTab = "monthly" },
                 modifier = Modifier.weight(1f)
@@ -103,8 +104,8 @@ fun ReportsScreen(
 
         when (selectedTab) {
             "daily" -> DailyReportView(dailyReport)
-            "weekly" -> ReportsListView(weeklyReports, "Week")
-            "monthly" -> ReportsListView(monthlyReports, "Month")
+            "weekly" -> ReportsListView(weeklyReports, stringResource(R.string.reports_week))
+            "monthly" -> ReportsListView(monthlyReports, stringResource(R.string.reports_month))
         }
     }
 }
@@ -112,7 +113,6 @@ fun ReportsScreen(
 @Composable
 private fun TabButton(
     text: String,
-    textEs: String,
     isSelected: Boolean,
     onClick: () -> Unit,
     modifier: Modifier = Modifier
@@ -128,25 +128,18 @@ private fun TabButton(
             else MaterialTheme.colorScheme.onSurfaceVariant
         )
     ) {
-        Column(horizontalAlignment = Alignment.CenterHorizontally) {
-            Text(
-                text = text,
-                style = MaterialTheme.typography.labelLarge,
-                fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Normal
-            )
-            Text(
-                text = textEs,
-                style = MaterialTheme.typography.labelMedium,
-                fontSize = MaterialTheme.typography.labelMedium.fontSize
-            )
-        }
+        Text(
+            text = text,
+            style = MaterialTheme.typography.labelLarge,
+            fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Normal
+        )
     }
 }
 
 @Composable
-private fun DailyReportView(report: com.manalejandro.alzgame.data.models.DailyReport?) {
+private fun DailyReportView(report: DailyReport?) {
     if (report == null || report.totalGames == 0) {
-        EmptyStateView("No games played today", "No hay juegos hoy")
+        EmptyStateView(stringResource(R.string.reports_no_games))
         return
     }
 
@@ -161,14 +154,9 @@ private fun DailyReportView(report: com.manalejandro.alzgame.data.models.DailyRe
                 .padding(24.dp)
         ) {
             Text(
-                text = "Today's Progress",
+                text = stringResource(R.string.reports_today),
                 style = MaterialTheme.typography.titleLarge,
                 fontWeight = FontWeight.Bold
-            )
-            Text(
-                text = "Progreso de Hoy",
-                style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.6f)
             )
 
             Spacer(modifier = Modifier.height(20.dp))
@@ -179,20 +167,17 @@ private fun DailyReportView(report: com.manalejandro.alzgame.data.models.DailyRe
             ) {
                 StatItem(
                     value = "${report.totalGames}",
-                    label = "Games",
-                    labelEs = "Juegos",
+                    label = stringResource(R.string.reports_games),
                     color = MaterialTheme.colorScheme.primary
                 )
                 StatItem(
                     value = "${report.correctGames}",
-                    label = "Correct",
-                    labelEs = "Correctos",
+                    label = stringResource(R.string.reports_correct),
                     color = MaterialTheme.colorScheme.secondary
                 )
                 StatItem(
-                    value = "${String.format(java.util.Locale.US, "%.0f", report.avgScore)}%",
-                    label = "Score",
-                    labelEs = "Puntaje",
+                    value = "${String.format(Locale.US, "%.0f", report.avgScore)}%",
+                    label = stringResource(R.string.reports_score),
                     color = MaterialTheme.colorScheme.tertiary
                 )
             }
@@ -200,7 +185,7 @@ private fun DailyReportView(report: com.manalejandro.alzgame.data.models.DailyRe
             if (report.byGameType.isNotEmpty()) {
                 Spacer(modifier = Modifier.height(20.dp))
                 Text(
-                    text = "By Game Type",
+                    text = stringResource(R.string.reports_by_type),
                     style = MaterialTheme.typography.titleMedium,
                     fontWeight = FontWeight.SemiBold
                 )
@@ -215,14 +200,14 @@ private fun DailyReportView(report: com.manalejandro.alzgame.data.models.DailyRe
             if (report.recommendations.isNotEmpty()) {
                 Spacer(modifier = Modifier.height(20.dp))
                 Text(
-                    text = "Recommendations",
+                    text = stringResource(R.string.reports_recommendations),
                     style = MaterialTheme.typography.titleMedium,
                     fontWeight = FontWeight.SemiBold
                 )
                 Spacer(modifier = Modifier.height(8.dp))
                 report.recommendations.forEach { rec ->
                     Text(
-                        text = "• $rec",
+                        text = "\u2022 $rec",
                         style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.7f)
                     )
@@ -234,12 +219,9 @@ private fun DailyReportView(report: com.manalejandro.alzgame.data.models.DailyRe
 }
 
 @Composable
-private fun ReportsListView(reports: List<com.manalejandro.alzgame.data.models.DailyReport>, period: String) {
+private fun ReportsListView(reports: List<DailyReport>, period: String) {
     if (reports.isEmpty() || reports.all { it.totalGames == 0 }) {
-        EmptyStateView(
-            "No data for this $period",
-            "Sin datos para este $period"
-        )
+        EmptyStateView(stringResource(R.string.reports_no_data, period))
         return
     }
 
@@ -258,7 +240,7 @@ private fun ReportsListView(reports: List<com.manalejandro.alzgame.data.models.D
                 .padding(24.dp)
         ) {
             Text(
-                text = "Average Score: ${String.format(java.util.Locale.US, "%.0f", avgScore)}%",
+                text = stringResource(R.string.reports_avg_score, avgScore),
                 style = MaterialTheme.typography.headlineMedium,
                 fontWeight = FontWeight.Bold,
                 color = MaterialTheme.colorScheme.primary
@@ -267,7 +249,7 @@ private fun ReportsListView(reports: List<com.manalejandro.alzgame.data.models.D
             Spacer(modifier = Modifier.height(8.dp))
 
             Text(
-                text = "Active days: ${validReports.size} / ${reports.size}",
+                text = stringResource(R.string.reports_active_days, validReports.size, reports.size),
                 style = MaterialTheme.typography.bodyLarge,
                 color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.6f)
             )
@@ -286,7 +268,6 @@ private fun ReportsListView(reports: List<com.manalejandro.alzgame.data.models.D
 private fun StatItem(
     value: String,
     label: String,
-    labelEs: String,
     color: Color
 ) {
     Column(horizontalAlignment = Alignment.CenterHorizontally) {
@@ -299,11 +280,6 @@ private fun StatItem(
         Text(
             text = label,
             style = MaterialTheme.typography.labelLarge
-        )
-        Text(
-            text = labelEs,
-            style = MaterialTheme.typography.labelMedium,
-            color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.5f)
         )
     }
 }
@@ -338,14 +314,14 @@ private fun GameTypeStatRow(type: GameType, total: Int, correct: Int, score: Dou
         }
 
         Text(
-            text = "$correct/$total",
+            text = stringResource(R.string.reports_correct_of, correct, total),
             style = MaterialTheme.typography.titleLarge,
             fontWeight = FontWeight.Bold,
             modifier = Modifier.padding(horizontal = 16.dp)
         )
 
         Text(
-            text = "${String.format(java.util.Locale.US, "%.0f", score)}%",
+            text = "${String.format(Locale.US, "%.0f", score)}%",
             style = MaterialTheme.typography.titleMedium,
             fontWeight = FontWeight.SemiBold,
             color = if (score >= 70) Color(0xFF388E3C)
@@ -356,7 +332,7 @@ private fun GameTypeStatRow(type: GameType, total: Int, correct: Int, score: Dou
 }
 
 @Composable
-private fun DayStatRow(report: com.manalejandro.alzgame.data.models.DailyReport) {
+private fun DayStatRow(report: DailyReport) {
     Row(
         modifier = Modifier
             .fillMaxWidth()
@@ -373,14 +349,14 @@ private fun DayStatRow(report: com.manalejandro.alzgame.data.models.DailyReport)
                 style = MaterialTheme.typography.bodyLarge
             )
             Text(
-                text = "${report.correctGames}/${report.totalGames} correct",
+                text = stringResource(R.string.reports_correct_of, report.correctGames, report.totalGames),
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.6f)
             )
         }
 
         Text(
-            text = "${String.format(java.util.Locale.US, "%.0f", report.avgScore)}%",
+            text = "${String.format(Locale.US, "%.0f", report.avgScore)}%",
             style = MaterialTheme.typography.titleLarge,
             fontWeight = FontWeight.Bold,
             color = if (report.avgScore >= 70) Color(0xFF388E3C)
@@ -391,7 +367,7 @@ private fun DayStatRow(report: com.manalejandro.alzgame.data.models.DailyReport)
 }
 
 @Composable
-private fun EmptyStateView(message: String, messageEs: String) {
+private fun EmptyStateView(message: String) {
     Card(
         modifier = Modifier.fillMaxWidth(),
         shape = RoundedCornerShape(20.dp),
@@ -408,13 +384,6 @@ private fun EmptyStateView(message: String, messageEs: String) {
             Text(
                 text = message,
                 style = MaterialTheme.typography.titleLarge,
-                textAlign = TextAlign.Center
-            )
-            Spacer(modifier = Modifier.height(8.dp))
-            Text(
-                text = messageEs,
-                style = MaterialTheme.typography.bodyLarge,
-                color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.6f),
                 textAlign = TextAlign.Center
             )
         }

@@ -1,6 +1,5 @@
 package com.manalejandro.alzgame.ui.screens
 
-import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -12,11 +11,12 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -26,14 +26,17 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import com.manalejandro.alzgame.R
 import com.manalejandro.alzgame.data.GameRepository
 import com.manalejandro.alzgame.data.models.Recommendation
 import com.manalejandro.alzgame.data.models.RecommendationCategory
 import java.text.SimpleDateFormat
-import java.util.*
+import java.util.Date
+import java.util.Locale
 
 @Composable
 fun RecommendationsScreen(
@@ -44,11 +47,10 @@ fun RecommendationsScreen(
     val scrollState = rememberScrollState()
 
     LaunchedEffect(Unit) {
-        val results = gameRepository.getGameResults()
         val today = SimpleDateFormat("yyyy-MM-dd", Locale.getDefault()).format(Date())
         val report = gameRepository.getDailyReport(today)
 
-        val recs = report.recommendations.mapIndexed { index, message ->
+        val recs = report.recommendations.mapIndexed { _, message ->
             Recommendation(
                 message = message,
                 category = RecommendationCategory.GENERAL,
@@ -66,21 +68,22 @@ fun RecommendationsScreen(
             .verticalScroll(scrollState)
             .padding(20.dp)
     ) {
-        TextButton(onClick = onBack) {
-            Text("< Back", style = MaterialTheme.typography.bodyLarge)
+        Button(
+            onClick = onBack,
+            colors = ButtonDefaults.buttonColors(
+                containerColor = Color.Transparent,
+                contentColor = MaterialTheme.colorScheme.primary
+            )
+        ) {
+            Text(stringResource(R.string.btn_back), style = MaterialTheme.typography.bodyLarge)
         }
 
         Spacer(modifier = Modifier.height(8.dp))
 
         Text(
-            text = "Recommendations",
+            text = stringResource(R.string.rec_title),
             style = MaterialTheme.typography.headlineLarge,
             fontWeight = FontWeight.Bold
-        )
-        Text(
-            text = "Recomendaciones",
-            style = MaterialTheme.typography.titleMedium,
-            color = MaterialTheme.colorScheme.onBackground.copy(alpha = 0.6f)
         )
 
         Spacer(modifier = Modifier.height(24.dp))
@@ -100,13 +103,13 @@ fun RecommendationsScreen(
                     horizontalAlignment = Alignment.CenterHorizontally
                 ) {
                     Text(
-                        text = "No recommendations yet",
+                        text = stringResource(R.string.rec_no_recs),
                         style = MaterialTheme.typography.titleLarge,
                         textAlign = TextAlign.Center
                     )
                     Spacer(modifier = Modifier.height(8.dp))
                     Text(
-                        text = "Play some games to get personalized recommendations",
+                        text = stringResource(R.string.rec_no_recs_sub),
                         style = MaterialTheme.typography.bodyLarge,
                         color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.6f),
                         textAlign = TextAlign.Center
@@ -178,7 +181,7 @@ private fun RecommendationCard(
 
                 if (!recommendation.isRead) {
                     Text(
-                        text = " NEW",
+                        text = stringResource(R.string.rec_new),
                         style = MaterialTheme.typography.labelMedium,
                         fontWeight = FontWeight.Bold,
                         color = MaterialTheme.colorScheme.primary,

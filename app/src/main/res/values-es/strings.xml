@@ -1,70 +1,86 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">AlzGame</string>
+
+    <!-- Home -->
     <string name="home_title">Juegos de Entrenamiento de Memoria</string>
-    <string name="home_subtitle">Ejercicios para fortalecer tu memoria</string>
-    <string name="short_term_memory">Memoria a Corto Plazo</string>
-    <string name="short_term_memory_sub">Short-Term Memory</string>
-    <string name="long_term_memory">Memoria a Largo Plazo</string>
-    <string name="long_term_memory_sub">Long-Term Memory</string>
-    <string name="reports">Reportes</string>
-    <string name="reports_sub">Reports</string>
-    <string name="recommendations">Recomendaciones</string>
-    <string name="recommendations_sub">Recommendations</string>
-    <string name="colors">Colores</string>
-    <string name="letters">Letras</string>
-    <string name="words">Palabras</string>
-    <string name="level_1">Nivel 1 - Principiante</string>
-    <string name="level_2">Nivel 2 - Intermedio</string>
-    <string name="level_3">Nivel 3 - Avanzado</string>
-    <string name="remember_this">Recuerda esto!</string>
-    <string name="wait">Espera…</string>
-    <string name="try_to_remember">Intenta recordar lo que viste</string>
-    <string name="what_did_you_see">Qué viste?</string>
-    <string name="time_remaining">Tiempo restante</string>
-    <string name="seconds">segundos</string>
-    <string name="correct">Correcto!</string>
-    <string name="correct_es">Correct!</string>
-    <string name="incorrect">Incorrecto</string>
-    <string name="incorrect_es">Incorrect</string>
-    <string name="the_answer_was">La respuesta era: %s</string>
-    <string name="next_question">Siguiente Pregunta</string>
-    <string name="play_again">Jugar de Nuevo</string>
-    <string name="return_home">Volver al Inicio</string>
-    <string name="score">Puntaje</string>
-    <string name="question_of">Pregunta %d</string>
-    <string name="back">Atrás</string>
-    <string name="home">Inicio</string>
-    <string name="choose_game">Elige Tu Juego</string>
-    <string name="select_game_sub">Choose Your Game</string>
+    <string name="home_short_term">Memoria a Corto Plazo</string>
+    <string name="home_short_term_desc">Recuerda colores, letras y palabras</string>
+    <string name="home_long_term">Memoria a Largo Plazo</string>
+    <string name="home_long_term_desc">Ejercicios diarios de memoria durante el día</string>
+    <string name="home_reports">Reportes</string>
+    <string name="home_reports_desc">Ve tu progreso diario, semanal o mensual</string>
+    <string name="home_recommendations">Recomendaciones</string>
+    <string name="home_recommendations_desc">Consejos personalizados para tu memoria</string>
+
+    <!-- Game Selection -->
+    <string name="game_choose">Elige Tu Juego</string>
     <string name="game_type">Tipo de Juego</string>
-    <string name="difficulty_level">Nivel de Dificultad</string>
-    <string name="difficulty_sub">Difficulty Level</string>
-    <string name="colors_desc">Recuerda los colores que ves</string>
-    <string name="letters_desc">Recuerda las letras del abecedario</string>
-    <string name="words_desc">Recuerda palabras simples</string>
-    <string name="level_1_desc">5 segundos de espera</string>
-    <string name="level_2_desc">10 segundos de espera</string>
-    <string name="level_3_desc">15 segundos de espera</string>
-    <string name="daily">Diario</string>
-    <string name="weekly">Semanal</string>
-    <string name="monthly">Mensual</string>
-    <string name="daily_sub">Daily</string>
-    <string name="weekly_sub">Weekly</string>
-    <string name="monthly_sub">Monthly</string>
-    <string name="todays_progress">Progreso de Hoy</string>
-    <string name="progress_sub">Today\'s Progress</string>
-    <string name="games">Juegos</string>
-    <string name="correct_label">Correctos</string>
-    <string name="score_label">Puntaje</string>
-    <string name="by_game_type">Por Tipo de Juego</string>
-    <string name="active_days">Días activos: %1$d / %2$d</string>
-    <string name="average_score">Puntaje Promedio: %.0f%%</string>
-    <string name="no_data">Sin datos disponibles</string>
-    <string name="no_data_sub">No data available</string>
-    <string name="no_recommendations">Sin recomendaciones aún</string>
-    <string name="no_recommendations_sub">Juega algunas partidas para obtener recomendaciones</string>
-    <string name="which_color">Qué color viste?</string>
-    <string name="which_letter">Qué letra viste?</string>
-    <string name="which_word">Qué palabra viste?</string>
+    <string name="game_colors">Colores</string>
+    <string name="game_colors_desc">Recuerda los colores que ves</string>
+    <string name="game_letters">Letras</string>
+    <string name="game_letters_desc">Recuerda las letras del abecedario</string>
+    <string name="game_words">Palabras</string>
+    <string name="game_words_desc">Recuerda palabras simples</string>
+    <string name="game_difficulty">Nivel de Dificultad</string>
+    <string name="game_level_1">Nivel 1 - Principiante</string>
+    <string name="game_level_1_desc">5 segundos de espera</string>
+    <string name="game_level_2">Nivel 2 - Intermedio</string>
+    <string name="game_level_2_desc">10 segundos de espera</string>
+    <string name="game_level_3">Nivel 3 - Avanzado</string>
+    <string name="game_level_3_desc">15 segundos de espera</string>
+
+    <!-- Game Play -->
+    <string name="game_level">Nivel %1$d</string>
+    <string name="game_score_pts">%1$d pts</string>
+    <string name="game_question">Pregunta %1$d</string>
+    <string name="game_remember">¡Recuerda esto!</string>
+    <string name="game_wait">Espera…</string>
+    <string name="game_try_remember">Intenta recordar lo que viste</string>
+    <string name="game_what_saw">¿Qué viste?</string>
+    <string name="game_which_color">¿Qué color viste?</string>
+    <string name="game_which_letter">¿Qué letra viste?</string>
+    <string name="game_which_word">¿Qué palabra viste?</string>
+    <string name="game_correct">¡Correcto!</string>
+    <string name="game_incorrect">Incorrecto</string>
+    <string name="game_answer_was">La respuesta era: %1$s</string>
+    <string name="game_time">Tiempo restante</string>
+    <string name="game_seconds">%1$d segundos</string>
+
+    <!-- Buttons -->
+    <string name="btn_back">Atrás</string>
+    <string name="btn_home">Inicio</string>
+    <string name="btn_next">Siguiente Pregunta</string>
+    <string name="btn_play_again">Jugar de Nuevo</string>
+    <string name="btn_return_home">Volver al Inicio</string>
+
+    <!-- Reports -->
+    <string name="reports_title">Reportes</string>
+    <string name="reports_daily">Diario</string>
+    <string name="reports_weekly">Semanal</string>
+    <string name="reports_monthly">Mensual</string>
+    <string name="reports_today">Progreso de Hoy</string>
+    <string name="reports_games">Juegos</string>
+    <string name="reports_correct">Correctos</string>
+    <string name="reports_score">Puntaje</string>
+    <string name="reports_by_type">Por Tipo de Juego</string>
+    <string name="reports_recommendations">Recomendaciones</string>
+    <string name="reports_avg_score">Puntaje Promedio: %1$.0f%%</string>
+    <string name="reports_active_days">Días activos: %1$d / %2$d</string>
+    <string name="reports_week">Semana</string>
+    <string name="reports_month">Mes</string>
+    <string name="reports_no_games">No hay juegos hoy</string>
+    <string name="reports_no_data">Sin datos para este %1$s</string>
+    <string name="reports_correct_of">%1$d/%2$d correctos</string>
+    <string name="reports_no_data_short">Sin datos disponibles</string>
+
+    <!-- Recommendations -->
+    <string name="rec_title">Recomendaciones</string>
+    <string name="rec_new">NUEVO</string>
+    <string name="rec_no_recs">Sin recomendaciones aún</string>
+    <string name="rec_no_recs_sub">Juega algunas partidas para obtener recomendaciones personalizadas</string>
+
+    <!-- Score -->
+    <string name="comp_score">Puntaje</string>
+    <string name="comp_correct">Correctos</string>
 </resources>

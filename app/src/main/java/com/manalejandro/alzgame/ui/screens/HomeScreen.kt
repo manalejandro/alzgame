@@ -1,34 +1,28 @@
 package com.manalejandro.alzgame.ui.screens
 
-import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
-import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
+import com.manalejandro.alzgame.R
 
 @Composable
 fun HomeScreen(
@@ -49,7 +43,7 @@ fun HomeScreen(
         Spacer(modifier = Modifier.height(32.dp))
 
         Text(
-            text = "AlzGame",
+            text = stringResource(R.string.app_name),
             style = MaterialTheme.typography.displayLarge,
             fontWeight = FontWeight.Bold,
             color = MaterialTheme.colorScheme.primary
@@ -58,27 +52,17 @@ fun HomeScreen(
         Spacer(modifier = Modifier.height(8.dp))
 
         Text(
-            text = "Memory Training Games",
+            text = stringResource(R.string.home_title),
             style = MaterialTheme.typography.titleLarge,
             color = MaterialTheme.colorScheme.onBackground.copy(alpha = 0.7f),
-            textAlign = TextAlign.Center
-        )
-
-        Spacer(modifier = Modifier.height(8.dp))
-
-        Text(
-            text = "Ejercicios para fortalecer tu memoria",
-            style = MaterialTheme.typography.bodyMedium,
-            color = MaterialTheme.colorScheme.onBackground.copy(alpha = 0.5f),
             textAlign = TextAlign.Center
         )
 
         Spacer(modifier = Modifier.height(40.dp))
 
         MenuCard(
-            title = "Short-Term Memory",
-            subtitle = "Memoria a Corto Plazo",
-            description = "Remember colors, letters, and words",
+            title = stringResource(R.string.home_short_term),
+            description = stringResource(R.string.home_short_term_desc),
             backgroundColor = Color(0xFF1565C0),
             onClick = onStartShortTerm
         )
@@ -86,9 +70,8 @@ fun HomeScreen(
         Spacer(modifier = Modifier.height(16.dp))
 
         MenuCard(
-            title = "Long-Term Memory",
-            subtitle = "Memoria a Largo Plazo",
-            description = "Daily memory exercises throughout the day",
+            title = stringResource(R.string.home_long_term),
+            description = stringResource(R.string.home_long_term_desc),
             backgroundColor = Color(0xFF2E7D32),
             onClick = onStartLongTerm
         )
@@ -96,9 +79,8 @@ fun HomeScreen(
         Spacer(modifier = Modifier.height(16.dp))
 
         MenuCard(
-            title = "Reports",
-            subtitle = "Reportes",
-            description = "View your progress by day, week, or month",
+            title = stringResource(R.string.home_reports),
+            description = stringResource(R.string.home_reports_desc),
             backgroundColor = Color(0xFFE65100),
             onClick = onViewReports
         )
@@ -106,9 +88,8 @@ fun HomeScreen(
         Spacer(modifier = Modifier.height(16.dp))
 
         MenuCard(
-            title = "Recommendations",
-            subtitle = "Recomendaciones",
-            description = "Personalized tips to improve your memory",
+            title = stringResource(R.string.home_recommendations),
+            description = stringResource(R.string.home_recommendations_desc),
             backgroundColor = Color(0xFF6A1B9A),
             onClick = onViewRecommendations
         )
@@ -120,7 +101,6 @@ fun HomeScreen(
 @Composable
 private fun MenuCard(
     title: String,
-    subtitle: String,
     description: String,
     backgroundColor: Color,
     onClick: () -> Unit
@@ -144,17 +124,11 @@ private fun MenuCard(
                 fontWeight = FontWeight.Bold,
                 color = Color.White
             )
-            Spacer(modifier = Modifier.height(4.dp))
-            Text(
-                text = subtitle,
-                style = MaterialTheme.typography.titleMedium,
-                color = Color.White.copy(alpha = 0.8f)
-            )
             Spacer(modifier = Modifier.height(8.dp))
             Text(
                 text = description,
                 style = MaterialTheme.typography.bodyLarge,
-                color = Color.White.copy(alpha = 0.7f)
+                color = Color.White.copy(alpha = 0.8f)
             )
         }
     }

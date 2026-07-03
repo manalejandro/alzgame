@@ -20,7 +20,6 @@ import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
@@ -28,10 +27,13 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.manalejandro.alzgame.R
+import com.manalejandro.alzgame.data.models.GamePhase
 import com.manalejandro.alzgame.data.models.GameType
 import com.manalejandro.alzgame.data.models.MemoryType
 import com.manalejandro.alzgame.ui.components.ColorOptionButton
@@ -69,30 +71,42 @@ fun GamePlayScreen(
             modifier = Modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.SpaceBetween
         ) {
-            TextButton(onClick = onBack) {
-                Text("< Back", style = MaterialTheme.typography.bodyLarge)
+            Button(
+                onClick = onBack,
+                colors = ButtonDefaults.buttonColors(
+                    containerColor = Color.Transparent,
+                    contentColor = MaterialTheme.colorScheme.primary
+                )
+            ) {
+                Text(stringResource(R.string.btn_back), style = MaterialTheme.typography.bodyLarge)
             }
             Text(
-                text = "Level $level",
+                text = stringResource(R.string.game_level, level),
                 style = MaterialTheme.typography.titleLarge,
                 fontWeight = FontWeight.SemiBold
             )
-            TextButton(onClick = onHome) {
-                Text("Home", style = MaterialTheme.typography.bodyLarge)
+            Button(
+                onClick = onHome,
+                colors = ButtonDefaults.buttonColors(
+                    containerColor = Color.Transparent,
+                    contentColor = MaterialTheme.colorScheme.primary
+                )
+            ) {
+                Text(stringResource(R.string.btn_home), style = MaterialTheme.typography.bodyLarge)
             }
         }
 
         Spacer(modifier = Modifier.height(8.dp))
 
         Text(
-            text = "${state.score} pts",
+            text = stringResource(R.string.game_score_pts, state.score),
             style = MaterialTheme.typography.headlineLarge,
             fontWeight = FontWeight.Bold,
             color = MaterialTheme.colorScheme.primary
         )
 
         Text(
-            text = "Question ${state.totalQuestions + 1}",
+            text = stringResource(R.string.game_question, state.totalQuestions + 1),
             style = MaterialTheme.typography.titleMedium,
             color = MaterialTheme.colorScheme.onBackground.copy(alpha = 0.6f)
         )
@@ -100,7 +114,7 @@ fun GamePlayScreen(
         Spacer(modifier = Modifier.height(24.dp))
 
         when (state.phase) {
-            com.manalejandro.alzgame.data.models.GamePhase.SHOWING_STIMULUS -> {
+            GamePhase.SHOWING_STIMULUS -> {
                 AnimatedVisibility(
                     visible = true,
                     enter = fadeIn(),
@@ -108,7 +122,7 @@ fun GamePlayScreen(
                 ) {
                     Column(horizontalAlignment = Alignment.CenterHorizontally) {
                         Text(
-                            text = "Remember this!",
+                            text = stringResource(R.string.game_remember),
                             style = MaterialTheme.typography.titleLarge,
                             color = MaterialTheme.colorScheme.onBackground.copy(alpha = 0.7f)
                         )
@@ -116,7 +130,7 @@ fun GamePlayScreen(
 
                         if (gameType == GameType.COLOR) {
                             StimulusDisplay(
-                                text = "●",
+                                text = "\u25CF",
                                 backgroundColor = state.stimulusColor,
                                 textColor = state.stimulusTextColor
                             )
@@ -130,15 +144,15 @@ fun GamePlayScreen(
                 }
             }
 
-            com.manalejandro.alzgame.data.models.GamePhase.WAITING -> {
+            GamePhase.WAITING -> {
                 Column(horizontalAlignment = Alignment.CenterHorizontally) {
                     Text(
-                        text = "Wait...",
+                        text = stringResource(R.string.game_wait),
                         style = MaterialTheme.typography.titleLarge,
                         color = MaterialTheme.colorScheme.onBackground.copy(alpha = 0.7f)
                     )
                     Text(
-                        text = "Try to remember what you saw",
+                        text = stringResource(R.string.game_try_remember),
                         style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.onBackground.copy(alpha = 0.5f)
                     )
@@ -152,28 +166,30 @@ fun GamePlayScreen(
                     Spacer(modifier = Modifier.height(16.dp))
 
                     Text(
-                        text = "Time remaining",
+                        text = stringResource(R.string.game_time),
                         style = MaterialTheme.typography.bodyMedium
                     )
                     Text(
-                        text = "${state.timeRemaining} seconds",
+                        text = stringResource(R.string.game_seconds, state.timeRemaining),
                         style = MaterialTheme.typography.headlineMedium,
                         fontWeight = FontWeight.Bold
                     )
                 }
             }
 
-            com.manalejandro.alzgame.data.models.GamePhase.RECALL -> {
+            GamePhase.RECALL -> {
                 Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                    val promptRes = when (gameType) {
+                        GameType.COLOR -> R.string.game_which_color
+                        GameType.LETTER -> R.string.game_which_letter
+                        GameType.WORD -> R.string.game_which_word
+                    }
                     Text(
-                        text = "What did you see?",
+                        text = stringResource(promptRes),
                         style = MaterialTheme.typography.headlineMedium,
-                        fontWeight = FontWeight.SemiBold
-                    )
-                    Text(
-                        text = getPromptText(gameType),
-                        style = MaterialTheme.typography.bodyLarge,
-                        color = MaterialTheme.colorScheme.onBackground.copy(alpha = 0.6f)
+                        fontWeight = FontWeight.SemiBold,
+                        textAlign = TextAlign.Center,
+                        modifier = Modifier.fillMaxWidth()
                     )
 
                     Spacer(modifier = Modifier.height(24.dp))
@@ -237,7 +253,7 @@ fun GamePlayScreen(
                 }
             }
 
-            com.manalejandro.alzgame.data.models.GamePhase.RESULT -> {
+            GamePhase.RESULT -> {
                 Column(
                     horizontalAlignment = Alignment.CenterHorizontally,
                     verticalArrangement = Arrangement.Center,
@@ -245,8 +261,8 @@ fun GamePlayScreen(
                 ) {
                     val isCorrect = state.lastAnswerCorrect ?: false
                     val resultColor = if (isCorrect) Color(0xFF388E3C) else Color(0xFFD32F2F)
-                    val resultText = if (isCorrect) "Correct!" else "Incorrect"
-                    val resultTextEs = if (isCorrect) "Correcto!" else "Incorrecto"
+                    val resultText = if (isCorrect) stringResource(R.string.game_correct)
+                    else stringResource(R.string.game_incorrect)
 
                     Card(
                         modifier = Modifier.fillMaxWidth(),
@@ -262,7 +278,7 @@ fun GamePlayScreen(
                             horizontalAlignment = Alignment.CenterHorizontally
                         ) {
                             Text(
-                                text = if (isCorrect) "✓" else "✗",
+                                text = if (isCorrect) "\u2713" else "\u2717",
                                 fontSize = 72.sp,
                                 fontWeight = FontWeight.Bold,
                                 color = resultColor
@@ -277,16 +293,10 @@ fun GamePlayScreen(
                                 color = resultColor
                             )
 
-                            Text(
-                                text = resultTextEs,
-                                style = MaterialTheme.typography.titleMedium,
-                                color = resultColor.copy(alpha = 0.7f)
-                            )
-
                             Spacer(modifier = Modifier.height(16.dp))
 
                             Text(
-                                text = "The answer was: ${state.correctAnswer}",
+                                text = stringResource(R.string.game_answer_was, state.correctAnswer),
                                 style = MaterialTheme.typography.bodyLarge
                             )
 
@@ -301,7 +311,7 @@ fun GamePlayScreen(
                                     shape = RoundedCornerShape(16.dp)
                                 ) {
                                     Text(
-                                        "Return Home",
+                                        stringResource(R.string.btn_return_home),
                                         style = MaterialTheme.typography.titleMedium
                                     )
                                 }
@@ -321,7 +331,7 @@ fun GamePlayScreen(
                                     )
                                 ) {
                                     Text(
-                                        "Play Again",
+                                        stringResource(R.string.btn_play_again),
                                         style = MaterialTheme.typography.titleMedium
                                     )
                                 }
@@ -334,7 +344,7 @@ fun GamePlayScreen(
                                     shape = RoundedCornerShape(16.dp)
                                 ) {
                                     Text(
-                                        "Next Question",
+                                        stringResource(R.string.btn_next),
                                         style = MaterialTheme.typography.titleMedium
                                     )
                                 }
@@ -344,14 +354,6 @@ fun GamePlayScreen(
                 }
             }
         }
-    }
-}
-
-private fun getPromptText(gameType: GameType): String {
-    return when (gameType) {
-        GameType.COLOR -> "Which color did you see?"
-        GameType.LETTER -> "Which letter did you see?"
-        GameType.WORD -> "Which word did you see?"
     }
 }
 

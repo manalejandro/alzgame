@@ -1,70 +1,86 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">AlzGame</string>
+
+    <!-- Home -->
     <string name="home_title">Memory Training Games</string>
-    <string name="home_subtitle">Ejercicios para fortalecer tu memoria</string>
-    <string name="short_term_memory">Short-Term Memory</string>
-    <string name="short_term_memory_sub">Memoria a Corto Plazo</string>
-    <string name="long_term_memory">Long-Term Memory</string>
-    <string name="long_term_memory_sub">Memoria a Largo Plazo</string>
-    <string name="reports">Reports</string>
-    <string name="reports_sub">Reportes</string>
-    <string name="recommendations">Recommendations</string>
-    <string name="recommendations_sub">Recomendaciones</string>
-    <string name="colors">Colors</string>
-    <string name="letters">Letters</string>
-    <string name="words">Words</string>
-    <string name="level_1">Level 1 - Beginner</string>
-    <string name="level_2">Level 2 - Intermediate</string>
-    <string name="level_3">Level 3 - Advanced</string>
-    <string name="remember_this">Remember this!</string>
-    <string name="wait">Wait…</string>
-    <string name="try_to_remember">Try to remember what you saw</string>
-    <string name="what_did_you_see">What did you see?</string>
-    <string name="time_remaining">Time remaining</string>
-    <string name="seconds">seconds</string>
-    <string name="correct">Correct!</string>
-    <string name="correct_es">Correcto!</string>
-    <string name="incorrect">Incorrect</string>
-    <string name="incorrect_es">Incorrecto</string>
-    <string name="the_answer_was">The answer was: %s</string>
-    <string name="next_question">Next Question</string>
-    <string name="play_again">Play Again</string>
-    <string name="return_home">Return Home</string>
-    <string name="score">Score</string>
-    <string name="question_of">Question %d</string>
-    <string name="back">Back</string>
-    <string name="home">Home</string>
-    <string name="choose_game">Choose Your Game</string>
-    <string name="select_game_sub">Selecciona tu juego</string>
+    <string name="home_short_term">Short-Term Memory</string>
+    <string name="home_short_term_desc">Remember colors, letters, and words</string>
+    <string name="home_long_term">Long-Term Memory</string>
+    <string name="home_long_term_desc">Daily memory exercises throughout the day</string>
+    <string name="home_reports">Reports</string>
+    <string name="home_reports_desc">View your progress by day, week, or month</string>
+    <string name="home_recommendations">Recommendations</string>
+    <string name="home_recommendations_desc">Personalized tips to improve your memory</string>
+
+    <!-- Game Selection -->
+    <string name="game_choose">Choose Your Game</string>
     <string name="game_type">Game Type</string>
-    <string name="difficulty_level">Difficulty Level</string>
-    <string name="difficulty_sub">Nivel de Dificultad</string>
-    <string name="colors_desc">Remember the colors you see</string>
-    <string name="letters_desc">Remember the letters of the alphabet</string>
-    <string name="words_desc">Remember simple words</string>
-    <string name="level_1_desc">5 second wait time</string>
-    <string name="level_2_desc">10 second wait time</string>
-    <string name="level_3_desc">15 second wait time</string>
-    <string name="daily">Daily</string>
-    <string name="weekly">Weekly</string>
-    <string name="monthly">Monthly</string>
-    <string name="daily_sub">Diario</string>
-    <string name="weekly_sub">Semanal</string>
-    <string name="monthly_sub">Mensual</string>
-    <string name="todays_progress">Today\'s Progress</string>
-    <string name="progress_sub">Progreso de Hoy</string>
-    <string name="games">Games</string>
-    <string name="correct_label">Correct</string>
-    <string name="score_label">Score</string>
-    <string name="by_game_type">By Game Type</string>
-    <string name="active_days">Active days: %1$d / %2$d</string>
-    <string name="average_score">Average Score: %.0f%%</string>
-    <string name="no_data">No data available</string>
-    <string name="no_data_sub">Sin datos disponibles</string>
-    <string name="no_recommendations">No recommendations yet</string>
-    <string name="no_recommendations_sub">Play some games to get personalized recommendations</string>
-    <string name="which_color">Which color did you see?</string>
-    <string name="which_letter">Which letter did you see?</string>
-    <string name="which_word">Which word did you see?</string>
+    <string name="game_colors">Colors</string>
+    <string name="game_colors_desc">Remember the colors you see</string>
+    <string name="game_letters">Letters</string>
+    <string name="game_letters_desc">Remember the letters of the alphabet</string>
+    <string name="game_words">Words</string>
+    <string name="game_words_desc">Remember simple words</string>
+    <string name="game_difficulty">Difficulty Level</string>
+    <string name="game_level_1">Level 1 - Beginner</string>
+    <string name="game_level_1_desc">5 second wait time</string>
+    <string name="game_level_2">Level 2 - Intermediate</string>
+    <string name="game_level_2_desc">10 second wait time</string>
+    <string name="game_level_3">Level 3 - Advanced</string>
+    <string name="game_level_3_desc">15 second wait time</string>
+
+    <!-- Game Play -->
+    <string name="game_level">Level %1$d</string>
+    <string name="game_score_pts">%1$d pts</string>
+    <string name="game_question">Question %1$d</string>
+    <string name="game_remember">Remember this!</string>
+    <string name="game_wait">Wait…</string>
+    <string name="game_try_remember">Try to remember what you saw</string>
+    <string name="game_what_saw">What did you see?</string>
+    <string name="game_which_color">Which color did you see?</string>
+    <string name="game_which_letter">Which letter did you see?</string>
+    <string name="game_which_word">Which word did you see?</string>
+    <string name="game_correct">Correct!</string>
+    <string name="game_incorrect">Incorrect</string>
+    <string name="game_answer_was">The answer was: %1$s</string>
+    <string name="game_time">Time remaining</string>
+    <string name="game_seconds">%1$d seconds</string>
+
+    <!-- Buttons -->
+    <string name="btn_back">Back</string>
+    <string name="btn_home">Home</string>
+    <string name="btn_next">Next Question</string>
+    <string name="btn_play_again">Play Again</string>
+    <string name="btn_return_home">Return Home</string>
+
+    <!-- Reports -->
+    <string name="reports_title">Reports</string>
+    <string name="reports_daily">Daily</string>
+    <string name="reports_weekly">Weekly</string>
+    <string name="reports_monthly">Monthly</string>
+    <string name="reports_today">Today\'s Progress</string>
+    <string name="reports_games">Games</string>
+    <string name="reports_correct">Correct</string>
+    <string name="reports_score">Score</string>
+    <string name="reports_by_type">By Game Type</string>
+    <string name="reports_recommendations">Recommendations</string>
+    <string name="reports_avg_score">Average Score: %1$.0f%%</string>
+    <string name="reports_active_days">Active days: %1$d / %2$d</string>
+    <string name="reports_week">Week</string>
+    <string name="reports_month">Month</string>
+    <string name="reports_no_games">No games played today</string>
+    <string name="reports_no_data">No data for this %1$s</string>
+    <string name="reports_correct_of">%1$d/%2$d correct</string>
+    <string name="reports_no_data_short">No data available</string>
+
+    <!-- Recommendations -->
+    <string name="rec_title">Recommendations</string>
+    <string name="rec_new">NEW</string>
+    <string name="rec_no_recs">No recommendations yet</string>
+    <string name="rec_no_recs_sub">Play some games to get personalized recommendations</string>
+
+    <!-- Score -->
+    <string name="comp_score">Score</string>
+    <string name="comp_correct">Correct</string>
 </resources>
